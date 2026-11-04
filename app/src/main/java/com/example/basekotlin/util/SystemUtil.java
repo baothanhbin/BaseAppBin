@@ -12,32 +12,41 @@ public class SystemUtil {
         setPreLanguage(context, lang);
     }
 
-    public static void setLocale(Context context) {
+    public static Locale resolveLocale(Context context) {
         String language = getPreLanguage(context);
         if (language.equals("")) {
-            Configuration config = new Configuration();
-            Locale locale = Locale.getDefault();
-            Locale.setDefault(locale);
-            config.locale = locale;
-            context.getResources().updateConfiguration(config, context.getResources().getDisplayMetrics());
-        } else {
-            changeLang(context, language);
+            return Locale.getDefault();
         }
+        String[] localeParts = language.split("-");
+        if (localeParts.length > 1) {
+            return new Locale(localeParts[0], localeParts[1]);
+        }
+        return new Locale(language);
+    }
+
+    public static void setLocale(Context context) {
+        Locale locale = resolveLocale(context);
+        Locale.setDefault(locale);
+
+        Configuration config = new Configuration(context.getResources().getConfiguration());
+        config.setLocale(locale);
+        context.getResources().updateConfiguration(config, context.getResources().getDisplayMetrics());
     }
 
     public static void changeLang(Context context, String lang) {
         if (lang.equalsIgnoreCase("")) return;
+        setPreLanguage(context, lang);
+        setLocale(context);
+    }
 
-        String[] localeParts = lang.split("-");
-        Configuration config = new Configuration();
+    // Dùng trong attachBaseContext / applyOverrideConfiguration
+    public static Context wrapContext(Context context) {
+        Locale locale = resolveLocale(context);
+        Locale.setDefault(locale);
 
-        if (localeParts.length > 1) {
-            config.locale = new Locale(localeParts[0], localeParts[1]);
-        } else {
-            config.locale = new Locale(lang);
-        }
-
-        context.getResources().updateConfiguration(config, context.getResources().getDisplayMetrics());
+        Configuration config = new Configuration(context.getResources().getConfiguration());
+        config.setLocale(locale);
+        return context.createConfigurationContext(config);
     }
 
     public static String getPreLanguage(Context mContext) {
@@ -46,12 +55,8 @@ public class SystemUtil {
     }
 
     public static void setPreLanguage(Context context, String language) {
-        if (language == null || language.equals("")) {
-        } else {
-            SharedPreferences preferences = context.getSharedPreferences("data", Context.MODE_PRIVATE);
-            SharedPreferences.Editor editor = preferences.edit();
-            editor.putString("KEY_LANGUAGE", language);
-            editor.apply();
-        }
+        if (language == null || language.equals("")) return;
+        SharedPreferences preferences = context.getSharedPreferences("data", Context.MODE_PRIVATE);
+        preferences.edit().putString("KEY_LANGUAGE", language).apply();
     }
 }
