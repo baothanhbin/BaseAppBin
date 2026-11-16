@@ -9,7 +9,7 @@
         android:id="@+id/iv_intro"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:contentDescription="@string/title_intro_01"
+        android:contentDescription="@string/title_intro_1"
         android:scaleType="fitXY"
         app:layout_constraintBottom_toTopOf="@+id/guideline"
         app:layout_constraintEnd_toEndOf="parent"
@@ -42,7 +42,7 @@
             android:gravity="center"
             android:fontFamily="@font/space_grotesk_bold"
             android:includeFontPadding="false"
-            android:text="@string/title_intro_01"
+            android:text="@string/title_intro_1"
             android:textColor="@color/white"
             android:textSize="@dimen/_20ssp" />
 
@@ -54,7 +54,7 @@
             android:fontFamily="@font/outfit_medium"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:text="@string/content_intro_01"
+            android:text="@string/content_intro_1"
             android:textColor="#D7D9D1"
             android:textSize="16sp" />
     </LinearLayout>

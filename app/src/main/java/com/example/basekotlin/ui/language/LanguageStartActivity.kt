@@ -3,6 +3,7 @@ package com.example.basekotlin.ui.language
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.isVisible
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.example.basekotlin.R
@@ -23,34 +24,36 @@ class LanguageStartActivity :
     private val languageAdapter by lazy {
         LanguageAdapter { selectedCode ->
             codeLang = selectedCode
+            binding.ivCheckRight.isVisible = true
         }
     }
 
     override fun getData() {
         super.getData()
         codeLang = SystemUtil.getPreLanguage(this)
+        binding.ivCheckRight.isVisible = !codeLang.isNullOrEmpty()
         submitLanguages()
     }
 
     override fun initView() {
         applySystemBarInsets()
         window.statusBarColor = ContextCompat.getColor(this, R.color.language_start_bg)
-        binding.rcvLangStart.applyRecyclerTapBehavior()
-        binding.rcvLangStart.adapter = languageAdapter
+        binding.rvLanguage.applyRecyclerTapBehavior()
+        binding.rvLanguage.adapter = languageAdapter
     }
 
     private fun applySystemBarInsets() {
-        val contentTopPadding = binding.contentContainer.paddingTop
-        ViewCompat.setOnApplyWindowInsetsListener(binding.contentContainer) { view, insets ->
+        val contentTopPadding = binding.main.paddingTop
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { view, insets ->
             val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
             view.updatePadding(top = contentTopPadding + statusBarInsets.top)
             insets
         }
-        ViewCompat.requestApplyInsets(binding.contentContainer)
+        ViewCompat.requestApplyInsets(binding.main)
     }
 
     override fun bindView() {
-        binding.ivCheck.tap {
+        binding.ivCheckRight.tap {
             if (!codeLang.isNullOrEmpty()) {
                 SystemUtil.saveLocale(this, codeLang)
                 startNextActivity()

@@ -26,17 +26,17 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(ActivityIntroBinding::i
 
         listIntro.add(
             IntroModel(
-                R.string.title_intro_01, R.string.content_intro_01, "images/intro/bg_intro_01.png"
+                R.string.title_intro_1, R.string.content_intro_1, "images/intro/bg_intro_01.png"
             )
         )
         listIntro.add(
             IntroModel(
-                R.string.title_intro_02, R.string.content_intro_02, "images/intro/bg_intro_02.png"
+                R.string.title_intro_2, R.string.content_intro_2, "images/intro/bg_intro_02.png"
             )
         )
         listIntro.add(
             IntroModel(
-                R.string.title_intro_03, R.string.content_intro_03, "images/intro/bg_intro_03.png"
+                R.string.title_intro_3, R.string.content_intro_3, "images/intro/bg_intro_03.png"
             )
         )
 

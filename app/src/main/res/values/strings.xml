@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">BaseProduct</string>
+    <string name="app_name_short">BaseProduct</string>
 
     <string name="english" translatable="false">English</string>
     <string name="french" translatable="false">French</string>
@@ -19,7 +20,6 @@
     <string name="rating_dialog_title">How is your experience with Video Downloader</string>
     <string name="not_now">Not now</string>
     <string name="this_action_may_contain_advertising">This action may contain advertising</string>
-    <string name="video">IPTV Smart Player</string>
     <string name="your_opinion_matter_to_us">Your opinion matter to us</string>
     <string name="if_you_enjoy_this_know_your_device_would_you_mind_rating_us_on_the_google_play_then">If you enjoy this BaseProduct, would \nyou mind rating us on the Google Play, then?</string>
     <string name="language">Language</string>
@@ -54,12 +54,12 @@
     <string name="delete_confirm_channel_message">Do you want to delete this channel</string>
     <string name="ok" translatable="false">OK</string>
 
-    <string name="title_intro_01">Title</string>
-    <string name="title_intro_02">Title</string>
-    <string name="title_intro_03">Title</string>
-    <string name="content_intro_01">Content</string>
-    <string name="content_intro_02">Content</string>
-    <string name="content_intro_03">Content</string>
+    <string name="title_intro_1">Title</string>
+    <string name="title_intro_2">Title</string>
+    <string name="title_intro_3">Title</string>
+    <string name="content_intro_1">Content</string>
+    <string name="content_intro_2">Content</string>
+    <string name="content_intro_3">Content</string>
     <string name="intro_page_one">Intro page 1</string>
     <string name="intro_page_two">Intro page 2</string>
     <string name="intro_page_three">Intro page 3</string>
