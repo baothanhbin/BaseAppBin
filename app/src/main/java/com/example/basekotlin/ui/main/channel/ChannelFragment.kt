@@ -8,24 +8,25 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.basekotlin.R
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.FragmentChannelBinding
 import com.example.basekotlin.ui.main.MainActivity
 import com.example.basekotlin.ui.setting.SettingActivity
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class ChannelFragment : Fragment() {
 
     private var _binding: FragmentChannelBinding? = null
     private val binding get() = requireNotNull(_binding)
 
-    private val viewModel: ChannelViewModel by lazy {
-        ViewModelProvider(this)[ChannelViewModel::class.java]
-    }
+    private val viewModel: ChannelViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -33,8 +34,7 @@ class ChannelFragment : Fragment() {
         savedInstanceState: Bundle?,
     ): View {
         return FragmentChannelBinding.inflate(inflater, container, false)
-            .also { _binding = it }
-            .root
+            .also { _binding = it }.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -46,8 +46,7 @@ class ChannelFragment : Fragment() {
 
     private fun bindView() {
         binding.ivSettingsAction.tap {
-            (requireActivity() as MainActivity)
-                .startNextActivity(SettingActivity::class.java, null)
+            (requireActivity() as MainActivity).startNextActivity(SettingActivity::class.java, null)
         }
         binding.ivGuideAction.setOnClickListener(null)
     }
@@ -74,10 +73,10 @@ class ChannelFragment : Fragment() {
         }
     }
 
-    private fun render(state: ChannelUiState) {
-        binding.tvChannelTitle.text = state.title
-        binding.tvChannelHeadline.text = state.title
-        binding.tvChannelPreviewMessage.text = state.previewMessage
+    private fun render(state: ChannelViewModel.ChannelUiState) {
+        binding.tvChannelTitle.setText(R.string.channel)
+        binding.tvChannelHeadline.setText(R.string.channel)
+        binding.tvChannelPreviewMessage.setText(state.previewMessageRes)
     }
 
     override fun onDestroyView() {

@@ -6,7 +6,9 @@ import android.os.Bundle
 import com.example.basekotlin.util.SharedPreUtils
 import com.example.basekotlin.util.SystemUtil
 import com.facebook.FacebookSdk
+import dagger.hilt.android.HiltAndroidApp
 
+@HiltAndroidApp
 class MyApplication : Application() {
 
     override fun onCreate() {

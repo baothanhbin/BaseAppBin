@@ -11,7 +11,9 @@ import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityMainBinding
 import com.example.basekotlin.dialog.exit.ExitAppDialog
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
 
     private val pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {

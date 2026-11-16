@@ -1,16 +1,17 @@
 plugins {
     id 'com.android.application'
     id("org.jetbrains.kotlin.android")
-    id("com.google.devtools.ksp") version "1.9.20-1.0.14"
     id 'kotlin-android'
+    id("com.google.devtools.ksp") version "2.1.0-1.0.29"
     id 'kotlin-parcelize'
+    id 'com.google.dagger.hilt.android' version '2.57.1'
     id 'com.google.gms.google-services'
     id 'com.google.firebase.crashlytics'
 }
 
 android {
     namespace 'com.example.basekotlin'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.example.basekotlin"
@@ -42,14 +43,14 @@ android {
             debuggable false
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
 
         debug {
             debuggable true
             minifyEnabled false
             shrinkResources false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     compileOptions {
@@ -92,12 +93,17 @@ dependencies {
 
     //coroutines
     implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.5.1"
+    implementation "androidx.fragment:fragment-ktx:1.6.2"
+
+    // dependency injection
+    implementation "com.google.dagger:hilt-android:2.57.1"
+    ksp "com.google.dagger:hilt-compiler:2.57.1"
 
     //room db
-    implementation("androidx.room:room-runtime:2.6.1")
-    ksp("androidx.room:room-compiler:2.6.1")
-    implementation("androidx.room:room-ktx:2.6.1")
-    implementation("androidx.room:room-rxjava3:2.6.1")
+    implementation("androidx.room:room-runtime:2.7.2")
+    ksp("androidx.room:room-compiler:2.7.2")
+    implementation("androidx.room:room-ktx:2.7.2")
+    implementation("androidx.room:room-rxjava3:2.7.2")
 
     //firebase
     implementation platform('com.google.firebase:firebase-bom:30.1.0')

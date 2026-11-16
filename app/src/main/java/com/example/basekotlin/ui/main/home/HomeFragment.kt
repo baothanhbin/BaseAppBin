@@ -8,24 +8,25 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.basekotlin.R
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.FragmentHomeBinding
 import com.example.basekotlin.ui.main.MainActivity
 import com.example.basekotlin.ui.setting.SettingActivity
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = requireNotNull(_binding)
 
-    private val viewModel: HomeViewModel by lazy {
-        ViewModelProvider(this)[HomeViewModel::class.java]
-    }
+    private val viewModel: HomeViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -74,10 +75,10 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun render(state: HomeUiState) {
-        binding.tvHomeTitle.text = state.title
-        binding.tvHomeHeadline.text = state.title
-        binding.tvHomePreviewMessage.text = state.previewMessage
+    private fun render(state: HomeViewModel.HomeUiState) {
+        binding.tvHomeTitle.setText(R.string.home)
+        binding.tvHomeHeadline.setText(R.string.home)
+        binding.tvHomePreviewMessage.setText(state.previewMessageRes)
     }
 
     override fun onDestroyView() {
