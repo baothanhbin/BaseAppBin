@@ -109,7 +109,7 @@
   </entry>
   <entry>
     <key>app_config</key>
-    <value>{"is_show_wellcomeback_screen":true,"welcomeback_tittle":"We're glad to have you here again. Let's pick up where you left off and continue your journey!!","app_update_diaglog_or_activity":"dialog","api_url":"","api_token":"","category_info":{"noco_api_url_category":"","noco_api_key_category":"","noco_api_token_category":""},"sd_info":{"url":"","key_name":"","key_value":"","client_code":""},"sd_info_prioritize":{"url":"","key_name":"","key_value":"","client_code":""},"cf_info":{"url":"","key_name":"","key_value":"","client_code":""},"cf_info_prioritize":{"url":"","key_name":"","key_value":"","client_code":""},"version_prioritize":"","cf_generate_time":20,"sd_generate_time":20,"is_show_priority":false,"limit_number_generate":10,"notShowAd":["1.0.5"],"allowShowAd":["1.0.0"]}</value>
+    <value>{"is_show_wellcomeback_screen":true,"welcomeback_tittle":"We're glad to have you here again. Let's pick up where you left off and continue your journey!!","app_update_diaglog_or_activity":"dialog","api_url":"","api_token":"","category_info":{"noco_api_url_category":"","noco_api_key_category":"","noco_api_token_category":""},"sd_info":{"url":"","key_name":"","key_value":"","client_code":""},"sd_info_prioritize":{"url":"","key_name":"","key_value":"","client_code":""},"cf_info":{"url":"","key_name":"","key_value":"","client_code":""},"cf_info_prioritize":{"url":"","key_name":"","key_value":"","client_code":""},"version_prioritize":"","cf_generate_time":20,"sd_generate_time":20,"is_show_priority":false,"limit_number_generate":10,"notShowAd":["1.0.5"],"allowShowAd":["1.0.1"]}</value>
   </entry>
   <entry>
     <key>app_api_config</key>

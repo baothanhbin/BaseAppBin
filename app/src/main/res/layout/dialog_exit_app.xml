@@ -10,7 +10,7 @@
     android:paddingEnd="@dimen/_10sdp"
     android:paddingBottom="@dimen/_15sdp">
 
-    <TextView
+    <com.example.basekotlin.view.AlwaysMarqueeTextView
         android:id="@+id/tv_title_quit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -22,7 +22,7 @@
         android:textColor="@color/black"
         android:textSize="@dimen/_22ssp" />
 
-    <TextView
+    <com.example.basekotlin.view.AlwaysMarqueeTextView
         android:id="@+id/tv_content_quit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -41,12 +41,13 @@
         android:gravity="center"
         android:orientation="horizontal">
 
-        <TextView
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btn_cancel_quit_app"
             android:layout_width="0dp"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginEnd="@dimen/_8sdp"
             android:layout_weight="1"
+            android:paddingHorizontal="10dp"
             android:background="@drawable/bg_white_corner_cancel"
             android:ellipsize="end"
             android:fontFamily="@font/outfit_semibold"
@@ -57,12 +58,13 @@
             android:textColor="@color/black"
             android:textSize="@dimen/_13ssp" />
 
-        <TextView
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btn_quit_app"
             android:layout_width="0dp"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginStart="@dimen/_8sdp"
             android:layout_weight="1"
+            android:paddingHorizontal="10dp"
             android:background="@drawable/bg_green_corner_add"
             android:ellipsize="end"
             android:fontFamily="@font/outfit_semibold"

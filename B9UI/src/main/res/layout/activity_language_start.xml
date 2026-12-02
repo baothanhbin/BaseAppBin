@@ -10,10 +10,10 @@
         android:id="@+id/textLang"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/img_top_header"
+        android:background="@drawable/bg_top_header"
         android:paddingHorizontal="16dp"
         android:paddingTop="16dp"
-        android:paddingBottom="32dp"
+        android:paddingBottom="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -39,7 +39,7 @@
                 android:gravity="start"
                 android:singleLine="true"
                 android:text="@string/string_language"
-                android:textColor="#0A050F"
+                android:textColor="#FFFFFF"
                 android:textSize="20sp" />
 
             <TextView
@@ -50,7 +50,7 @@
                 android:gravity="start"
                 android:singleLine="true"
                 android:text="@string/please_select_a_language_to_continue"
-                android:textColor="#990A050F"
+                android:textColor="#99FFFFFF"
                 android:textSize="14sp" />
         </LinearLayout>
 

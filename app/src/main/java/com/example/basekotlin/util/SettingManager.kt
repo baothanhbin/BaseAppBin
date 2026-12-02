@@ -15,7 +15,7 @@ import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.review.ReviewManagerFactory
 
 object SettingManager {
-    const val linkPolicy = ""
+    const val linkPolicy = "https://bamecoglobal.com/Privacy%20Policy%20asd087-trustcall.html"
     const val email = "abcd@gmail.com"
 }
 

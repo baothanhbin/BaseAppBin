@@ -3,6 +3,7 @@ package com.example.basekotlin.ui.setting
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import com.b9default.ui.language.LanguageSettingActivity
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.gone
 import com.example.basekotlin.base.tap
@@ -32,7 +33,7 @@ class SettingActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsBi
     override fun bindView() {
         binding.btnBack.tap { onBack() }
 
-        binding.btnLanguage.tap { startNextActivity(SettingLanguageActivityOld::class.java, null) }
+        binding.btnLanguage.tap { startNextActivity(LanguageSettingActivity::class.java, null) }
 
         binding.btnShare.tap { shareApp() }
 

@@ -6,11 +6,16 @@ import android.content.res.ColorStateList
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.viewpager2.widget.ViewPager2
+import com.b9ads.admob.bannerAds.collapsible.BannerGravity
+import com.b9default.a1_common_utils.ad.AdCommon
+import com.b9default.a1_common_utils.model_remote_config.ads.RemoteConfigAdNativeCollap
+import com.b9utils.util.remoteconfig.RemoteConfigOrigin
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityMainBinding
 import com.example.basekotlin.dialog.exit.ExitAppDialog
+import com.example.basekotlin.util.RemoteKey
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,6 +28,19 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
     }
 
     override fun initView() {
+        val nativeCollapModel = RemoteConfigOrigin.getConfigObject(
+            this, RemoteKey.AD_NATIVE_COLLAP, RemoteConfigAdNativeCollap::class.java
+        )
+        AdCommon.loadAndShowNativeCollapse(
+            lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frAds, nativeCollapModel
+        )
+        AdCommon.loadAndShowAdBanner(
+            lifecycle,
+            RemoteKey.AD_NATIVE_COLLAP,
+            binding.frBanner,
+            BannerGravity.BOTTOM,
+            nativeCollapModel?.banner
+        )
         binding.mainViewPager.apply {
             adapter = MainPagerAdapter(this@MainActivity)
             offscreenPageLimit = 1
@@ -35,10 +53,10 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
 
     override fun bindView() {
         binding.bottomNav.tabHome.tap {
-            binding.mainViewPager.setCurrentItem(MainPagerAdapter.HOME_PAGE, true)
+            binding.mainViewPager.setCurrentItem(MainPagerAdapter.HOME_PAGE, false)
         }
         binding.bottomNav.tabChannel.tap {
-            binding.mainViewPager.setCurrentItem(MainPagerAdapter.CHANNEL_PAGE, true)
+            binding.mainViewPager.setCurrentItem(MainPagerAdapter.CHANNEL_PAGE, false)
         }
         binding.bottomNav.tabAdd.setOnClickListener(null)
     }

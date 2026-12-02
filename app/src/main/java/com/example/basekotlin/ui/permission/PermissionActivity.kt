@@ -1,6 +1,7 @@
 package com.example.basekotlin.ui.permission
 
 import androidx.activity.result.contract.ActivityResultContracts
+import com.b9default.a1_common_utils.ad.AdCommon
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.data.repository.PermissionPromptRepository
@@ -9,9 +10,16 @@ import com.example.basekotlin.permission.PermissionManager
 import com.example.basekotlin.permission.openAppSettings
 import com.example.basekotlin.ui.main.MainActivity
 import com.example.basekotlin.R
+import com.example.basekotlin.util.RemoteKey
 
 class PermissionActivity :
     BaseActivity<ActivityPermissionBinding>(ActivityPermissionBinding::inflate) {
+
+    override fun initView() {
+        AdCommon.loadAndShowAdNativeAdvance(
+            lifecycle, RemoteKey.AD_NATIVE_PERMISSION, binding.frAds
+        )
+    }
 
     private val permissionPromptRepository by lazy {
         PermissionPromptRepository(this)
@@ -47,9 +55,7 @@ class PermissionActivity :
             return
         }
 
-        if (permissionPromptRepository.videoPermissionDenyCount() >=
-            PERMISSION_DENY_DIALOG_THRESHOLD
-        ) {
+        if (permissionPromptRepository.videoPermissionDenyCount() >= PERMISSION_DENY_DIALOG_THRESHOLD) {
             openAppSettings()
             return
         }
