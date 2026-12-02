@@ -32,7 +32,7 @@ class SettingActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsBi
     override fun bindView() {
         binding.btnBack.tap { onBack() }
 
-        binding.btnLanguage.tap { startNextActivity(SettingLanguageActivity::class.java, null) }
+        binding.btnLanguage.tap { startNextActivity(SettingLanguageActivityOld::class.java, null) }
 
         binding.btnShare.tap { shareApp() }
 
