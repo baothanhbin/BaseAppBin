@@ -2,9 +2,6 @@ package com.example.basekotlin.ui.main
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
-import androidx.core.content.ContextCompat
-import androidx.core.widget.ImageViewCompat
 import androidx.viewpager2.widget.ViewPager2
 import com.b9ads.admob.bannerAds.collapsible.BannerGravity
 import com.b9default.a1_common_utils.ad.AdCommon
@@ -12,10 +9,12 @@ import com.b9default.a1_common_utils.model_remote_config.ads.RemoteConfigAdNativ
 import com.b9utils.util.remoteconfig.RemoteConfigOrigin
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
-import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityMainBinding
 import com.example.basekotlin.dialog.exit.ExitAppDialog
 import com.example.basekotlin.util.RemoteKey
+import com.example.basekotlin.widget.LiquidBottomNavBar
+import com.example.basekotlin.ui.main.channel.ChannelFragment
+import com.example.basekotlin.ui.main.home.HomeFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,12 +22,19 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
 
     private val pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
-            updateBottomBar(isHomeSelected = position == MainPagerAdapter.HOME_PAGE)
+            val navPosition = when (position) {
+                MainPagerAdapter.CHANNEL_PAGE -> LiquidBottomNavBar.TAB_PLAYLIST
+                MainPagerAdapter.SETTINGS_PAGE -> LiquidBottomNavBar.TAB_SETTINGS
+                else -> LiquidBottomNavBar.TAB_HOME
+            }
+            binding.bottomNav.root.selectTab(navPosition, notifyListener = false)
+            binding.bottomNav.root.refreshBackdrop()
+            refreshSelectedTopBar(position)
         }
     }
 
     override fun initView() {
-        val nativeCollapModel = RemoteConfigOrigin.getConfigObject(
+        /*val nativeCollapModel = RemoteConfigOrigin.getConfigObject(
             this, RemoteKey.AD_NATIVE_COLLAP, RemoteConfigAdNativeCollap::class.java
         )
         AdCommon.loadAndShowNativeCollapse(
@@ -40,59 +46,55 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
             binding.frBanner,
             BannerGravity.BOTTOM,
             nativeCollapModel?.banner
-        )
+        )*/
         binding.mainViewPager.apply {
             adapter = MainPagerAdapter(this@MainActivity)
-            offscreenPageLimit = 1
+            offscreenPageLimit = 2
             registerOnPageChangeCallback(pageChangeCallback)
         }
-        updateBottomBar(
-            isHomeSelected = binding.mainViewPager.currentItem == MainPagerAdapter.HOME_PAGE,
+        binding.bottomNav.root.selectTab(
+            LiquidBottomNavBar.TAB_HOME,
+            animate = false,
+            notifyListener = false,
         )
+        binding.bottomNav.root.setBackdropSourceView(binding.root)
     }
 
     override fun bindView() {
-        binding.bottomNav.tabHome.tap {
-            binding.mainViewPager.setCurrentItem(MainPagerAdapter.HOME_PAGE, false)
+        binding.bottomNav.root.onTabSelectedListener = { position ->
+            when (position) {
+                LiquidBottomNavBar.TAB_PLAYLIST -> {
+                    binding.mainViewPager.setCurrentItem(MainPagerAdapter.CHANNEL_PAGE, false)
+                }
+                LiquidBottomNavBar.TAB_SETTINGS -> {
+                    selectPage(MainPagerAdapter.SETTINGS_PAGE)
+                }
+                else -> selectPage(MainPagerAdapter.HOME_PAGE)
+            }
         }
-        binding.bottomNav.tabChannel.tap {
-            binding.mainViewPager.setCurrentItem(MainPagerAdapter.CHANNEL_PAGE, false)
+    }
+
+    fun selectPage(position: Int) {
+        binding.mainViewPager.setCurrentItem(position, false)
+    }
+
+    private fun refreshSelectedTopBar(position: Int) {
+        binding.mainViewPager.post {
+            when (val fragment = supportFragmentManager.findFragmentByTag("f$position")) {
+                is ChannelFragment -> fragment.refreshGlassBackdrop()
+                is HomeFragment -> fragment.refreshGlassBackdrop()
+            }
         }
-        binding.bottomNav.tabAdd.setOnClickListener(null)
     }
 
     override fun onBack() {
+        if (binding.mainViewPager.currentItem != MainPagerAdapter.HOME_PAGE) {
+            selectPage(MainPagerAdapter.HOME_PAGE)
+            return
+        }
         ExitAppDialog(this, true) {
             finishAffinity()
         }.show()
-    }
-
-    private fun updateBottomBar(isHomeSelected: Boolean) {
-        val selectedColor = ContextCompat.getColor(this, R.color.white)
-        val unselectedColor = ContextCompat.getColor(this, R.color.chip_channel)
-        val homeColor = if (isHomeSelected) selectedColor else unselectedColor
-        val channelColor = if (isHomeSelected) unselectedColor else selectedColor
-
-        binding.bottomNav.bottomBar.setBackgroundResource(
-            if (isHomeSelected) R.drawable.bg_bottom_bar_home
-            else R.drawable.bg_bottom_bar_channel,
-        )
-        binding.bottomNav.tabHome.setBackgroundResource(
-            if (isHomeSelected) R.drawable.bg_green_corner else R.drawable.bg_channel,
-        )
-        binding.bottomNav.tabChannel.setBackgroundResource(
-            if (isHomeSelected) R.drawable.bg_channel else R.drawable.bg_green_corner,
-        )
-        binding.bottomNav.tvHomeTab.setTextColor(homeColor)
-        binding.bottomNav.tvChannelTab.setTextColor(channelColor)
-        ImageViewCompat.setImageTintList(
-            binding.bottomNav.ivHomeTab,
-            ColorStateList.valueOf(homeColor),
-        )
-        ImageViewCompat.setImageTintList(
-            binding.bottomNav.ivChannelTab,
-            ColorStateList.valueOf(channelColor),
-        )
     }
 
     override fun onDestroy() {

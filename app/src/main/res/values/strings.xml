@@ -99,4 +99,6 @@
     <string name="chat">Chat</string>
     <string name="choose_language">Choose language</string>
     <string name="please_select_a_language_to_continue">Please select a language to continue</string>
+    <string name="nav_playlist">Channel</string>
+    <string name="nav_cinemix">Home</string>
 </resources>

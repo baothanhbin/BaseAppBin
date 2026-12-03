@@ -12,7 +12,9 @@ import com.example.basekotlin.util.SystemUtil
 
 abstract class BaseFragment<VB : ViewBinding> : Fragment() {
 
-    protected lateinit var binding: VB
+    private var _binding: VB? = null
+    protected val binding: VB
+        get() = requireNotNull(_binding) { "Binding is only available between onCreateView and onDestroyView" }
 
     abstract fun setBinding(
         inflater: LayoutInflater?,
@@ -24,8 +26,8 @@ abstract class BaseFragment<VB : ViewBinding> : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?,
-    ): View? {
-        binding = setBinding(inflater, container, savedInstanceState)
+    ): View {
+        _binding = setBinding(inflater, container, savedInstanceState)
         return binding.root
     }
 
@@ -48,6 +50,11 @@ abstract class BaseFragment<VB : ViewBinding> : Fragment() {
 
     open fun bindView() {
 
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
 

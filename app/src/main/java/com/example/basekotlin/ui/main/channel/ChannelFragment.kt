@@ -2,53 +2,63 @@ package com.example.basekotlin.ui.main.channel
 
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
-import androidx.fragment.app.Fragment
+import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.basekotlin.R
+import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.FragmentChannelBinding
 import com.example.basekotlin.ui.main.MainActivity
-import com.example.basekotlin.ui.setting.SettingActivity
+import com.example.basekotlin.ui.main.MainPagerAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class ChannelFragment : Fragment() {
-
-    private var _binding: FragmentChannelBinding? = null
-    private val binding get() = requireNotNull(_binding)
+class ChannelFragment : BaseFragment<FragmentChannelBinding>() {
 
     private val viewModel: ChannelViewModel by viewModels()
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
+    override fun setBinding(
+        inflater: LayoutInflater?,
         container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
-        return FragmentChannelBinding.inflate(inflater, container, false)
-            .also { _binding = it }.root
+        saveInstanceState: Bundle?,
+    ): FragmentChannelBinding {
+        return FragmentChannelBinding.inflate(requireNotNull(inflater), container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun initView() {
         applySystemBarInsets()
-        bindView()
         observeUiState()
+        refreshGlassBackdrop()
     }
 
-    private fun bindView() {
-        binding.ivSettingsAction.tap {
-            (requireActivity() as MainActivity).startNextActivity(SettingActivity::class.java, null)
+    override fun onResume() {
+        super.onResume()
+        if (view != null) refreshGlassBackdrop()
+    }
+
+    fun refreshGlassBackdrop() {
+        if (view == null) return
+        binding.topBar.backdropSource = null
+        binding.topBar.doOnPreDraw {
+            binding.topBar.backdropSource = binding.backgroundBackdrop
+            binding.topBar.enableDynamicBackground = true
+            binding.topBar.invalidate()
+            binding.topBar.postOnAnimation { binding.topBar.invalidate() }
         }
-        binding.ivGuideAction.setOnClickListener(null)
+    }
+
+    override fun bindView() {
+        binding.ivSettingsAction.setOnSafeClickListener {
+            (requireActivity() as MainActivity).selectPage(MainPagerAdapter.SETTINGS_PAGE)
+        }
     }
 
     private fun applySystemBarInsets() {
@@ -81,7 +91,6 @@ class ChannelFragment : Fragment() {
 
     override fun onDestroyView() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.contentContainer, null)
-        _binding = null
         super.onDestroyView()
     }
 }

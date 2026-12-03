@@ -7,17 +7,14 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 
 object PermissionManager {
-    fun videoPermission(): String {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Manifest.permission.READ_MEDIA_VIDEO
-        } else {
-            Manifest.permission.READ_EXTERNAL_STORAGE
-        }
-    }
+    fun notificationPermission(): String = Manifest.permission.POST_NOTIFICATIONS
 
-    fun hasVideoPermission(context: Context): Boolean =
-        ContextCompat.checkSelfPermission(
+    fun hasNotificationPermission(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
+
+        return ContextCompat.checkSelfPermission(
             context,
-            videoPermission(),
+            notificationPermission(),
         ) == PackageManager.PERMISSION_GRANTED
+    }
 }

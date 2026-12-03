@@ -46,7 +46,7 @@ class PolicyActivity : BaseActivity<ActivityPolicyBinding>(ActivityPolicyBinding
     }
 
     override fun bindView() {
-        binding.viewTop.btnBack.tap { onBack() }
+        binding.viewTop.btnBack.setOnSafeClickListener { onBack() }
     }
 
     private fun applySystemBarInsets() {

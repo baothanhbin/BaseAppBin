@@ -30,7 +30,7 @@ class PermissionDialog(
 
     override fun bindView() {
         binding.switchVideo.tap {
-            if (!PermissionManager.hasVideoPermission(context)) onRequestPermission()
+            if (!PermissionManager.hasNotificationPermission(context)) onRequestPermission()
         }
         binding.btnCancel.tap {
             dismiss()
@@ -38,13 +38,13 @@ class PermissionDialog(
     }
 
     fun renderPermissionState(
-        videoEnabled: Boolean = PermissionManager.hasVideoPermission(context),
+        notificationEnabled: Boolean = PermissionManager.hasNotificationPermission(context),
     ) {
-        binding.switchVideo.setImageResource(if (videoEnabled) R.drawable.iv_sw_on else R.drawable.iv_sw_off)
-        binding.btnCancel.setText(if (videoEnabled) R.string.ok else R.string.cancel)
+        binding.switchVideo.setImageResource(if (notificationEnabled) R.drawable.iv_sw_on else R.drawable.iv_sw_off)
+        binding.btnCancel.setText(if (notificationEnabled) R.string.ok else R.string.cancel)
         binding.btnCancel.setTextColor(Color.BLACK)
         binding.btnCancel.setBackgroundResource(
-            if (videoEnabled) R.drawable.bg_permission_enabled
+            if (notificationEnabled) R.drawable.bg_permission_enabled
             else R.drawable.bg_permission_disabled,
         )
     }

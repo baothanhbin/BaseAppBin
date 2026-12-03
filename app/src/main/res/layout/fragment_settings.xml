@@ -2,33 +2,35 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/contentContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="108dp"
     android:background="@drawable/bg_main">
 
     <!-- Header Section -->
-    <LinearLayout
+    <com.example.basekotlin.widget.GlassCard
         android:id="@+id/topBar"
         android:layout_width="0dp"
         android:layout_height="64dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:background="@drawable/bg_top_list_detail"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:cornerRadius="@dimen/glass_radius_pill"
+        app:glassDynamicBackground="false"
+        app:glassPreset="dark_regular"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Back Button -->
-        <ImageView
-            android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/guide_app"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_back" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
 
         <!-- Title Container -->
         <LinearLayout
@@ -46,34 +48,39 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/manrope_bold"
                 android:text="@string/settings"
-                android:textColor="#000E00"
+                android:textColor="@color/white"
                 android:textSize="22sp" />
 
         </LinearLayout>
 
-        <!-- Balance Spacer -->
-        <Space
-            android:layout_width="48dp"
-            android:layout_height="48dp" />
-
-    </LinearLayout>
+        </LinearLayout>
+    </com.example.basekotlin.widget.GlassCard>
 
     <!-- Settings Panel -->
-    <LinearLayout
+    <com.example.basekotlin.widget.GlassCard
         android:id="@+id/settings_panel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/_12sdp"
         android:layout_marginTop="@dimen/_17sdp"
-        android:background="@drawable/bg_downloaded_storage_card"
-        android:orientation="vertical"
-        android:paddingStart="@dimen/_14sdp"
-        android:paddingTop="@dimen/_10sdp"
-        android:paddingEnd="@dimen/_14sdp"
-        android:paddingBottom="@dimen/_10sdp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:backdropSourceId="@id/contentContainer"
+        app:cornerRadius="@dimen/glass_radius_panel"
+        app:glassDynamicBackground="true"
+        app:glassPreset="dark_regular"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingTop="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_10sdp">
 
         <!-- Language Button -->
         <LinearLayout
@@ -228,6 +235,8 @@
 
         </LinearLayout>
 
-    </LinearLayout>
+        </LinearLayout>
+
+    </com.example.basekotlin.widget.GlassCard>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

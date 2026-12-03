@@ -23,7 +23,7 @@ class AboutActivity : BaseActivity<ActivityAboutBinding>(ActivityAboutBinding::i
     }
 
     override fun bindView() {
-        binding.btnBack.tap { onBack() }
+        binding.btnBack.setOnSafeClickListener { onBack() }
         binding.tvPolicy.tap { startNextActivity(PolicyActivity::class.java, null) }
     }
     override fun initView() {

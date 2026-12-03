@@ -7,28 +7,40 @@
     android:background="@drawable/bg_main">
 
     <!-- Header Section -->
-    <LinearLayout
+    <com.example.basekotlin.widget.GlassCard
         android:id="@+id/topBar"
         android:layout_width="0dp"
         android:layout_height="64dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:background="@drawable/bg_top_list_detail"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:cornerRadius="@dimen/glass_radius_pill"
+        app:glassDynamicBackground="false"
+        app:glassPreset="dark_regular"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
         <!-- Back Button -->
-        <ImageView
+        <com.example.basekotlin.widget.GlassBtn
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:contentDescription="@string/guide_app"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_back" />
+            android:padding="0dp"
+            app:cornerRadius="@dimen/glass_radius_pill"
+            app:glassBtnIconSize="24dp"
+            app:glassBtnIconStart="@drawable/ic_back"
+            app:glassDynamicBackground="false"
+            app:glassPreset="dark_clear" />
 
         <!-- Title Container -->
         <LinearLayout
@@ -47,7 +59,7 @@
                 android:fontFamily="@font/anton_regular"
                 android:singleLine="true"
                 android:text="@string/about"
-                android:textColor="@color/black"
+                android:textColor="@color/white"
                 android:textSize="22sp" />
 
         </LinearLayout>
@@ -57,7 +69,8 @@
             android:layout_width="48dp"
             android:layout_height="48dp" />
 
-    </LinearLayout>
+        </LinearLayout>
+    </com.example.basekotlin.widget.GlassCard>
 
     <ImageView
         android:id="@+id/img_app"

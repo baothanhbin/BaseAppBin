@@ -1,4 +1,4 @@
-package com.example.basekotlin.util
+package com.example.basekotlin.view
 
 import android.annotation.SuppressLint
 import android.content.Context

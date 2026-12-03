@@ -19,15 +19,4 @@ class PermissionPromptRepository(
         SharedPreUtils.getInstance().resetNotificationPermissionDenyCount(context)
     }
 
-    fun videoPermissionDenyCount(): Int {
-        return notificationPermissionDenyCount()
-    }
-
-    fun markVideoPermissionDenied(): Int {
-        return markNotificationPermissionDenied()
-    }
-
-    fun resetVideoPermissionDenials() {
-        resetNotificationPermissionDenials()
-    }
 }

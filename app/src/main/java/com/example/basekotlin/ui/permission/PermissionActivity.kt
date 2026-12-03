@@ -26,16 +26,16 @@ class PermissionActivity :
     }
     private var isOpeningHome = false
 
-    private val videoPermissionLauncher =
+    private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
-                updatePermissionState(hasVideoPermission = true)
-                permissionPromptRepository.resetVideoPermissionDenials()
+                updatePermissionState(hasNotificationPermission = true)
+                permissionPromptRepository.resetNotificationPermissionDenials()
                 return@registerForActivityResult
             }
 
-            updatePermissionState(hasVideoPermission = false)
-            handlePermissionDenied(permissionPromptRepository.markVideoPermissionDenied())
+            updatePermissionState(hasNotificationPermission = false)
+            handlePermissionDenied(permissionPromptRepository.markNotificationPermissionDenied())
         }
 
     override fun onResume() {
@@ -50,17 +50,17 @@ class PermissionActivity :
     }
 
     private fun requestOrOpenVideoSettings() {
-        if (PermissionManager.hasVideoPermission(this)) {
+        if (PermissionManager.hasNotificationPermission(this)) {
             updatePermissionState()
             return
         }
 
-        if (permissionPromptRepository.videoPermissionDenyCount() >= PERMISSION_DENY_DIALOG_THRESHOLD) {
+        if (permissionPromptRepository.notificationPermissionDenyCount() >= PERMISSION_DENY_DIALOG_THRESHOLD) {
             openAppSettings()
             return
         }
 
-        videoPermissionLauncher.launch(PermissionManager.videoPermission())
+        notificationPermissionLauncher.launch(PermissionManager.notificationPermission())
     }
 
     private fun handlePermissionDenied(denyCount: Int) {
@@ -70,19 +70,19 @@ class PermissionActivity :
     }
 
     private fun updatePermissionState(
-        hasVideoPermission: Boolean = PermissionManager.hasVideoPermission(this),
+        hasNotificationPermission: Boolean = PermissionManager.hasNotificationPermission(this),
     ) {
         binding.videoToggle.setImageResource(
-            if (hasVideoPermission) R.drawable.iv_sw_on else R.drawable.iv_sw_off
+            if (hasNotificationPermission) R.drawable.iv_sw_on else R.drawable.iv_sw_off
         )
         binding.tvContinue.setText(
-            if (hasVideoPermission) {
+            if (hasNotificationPermission) {
                 R.string.agree_and_continue
             } else {
                 R.string.skip_and_continue
             }
         )
-        binding.tvContinue.alpha = if (hasVideoPermission) 1f else 0.92f
+        binding.tvContinue.alpha = if (hasNotificationPermission) 1f else 0.92f
     }
 
     private fun openHome() {
